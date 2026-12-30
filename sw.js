@@ -1,9 +1,9 @@
 const PREFIX = 'comic-shop-pedidos-prototipo-';
-const VERSION = '2.22-pwa.1';
+const VERSION = '2.23-pwa.1';
 const CACHE = PREFIX + VERSION;
 const scope = self.registration.scope;
 const index = new URL('./index.html', scope).href;
-const assets = ['index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'].map(f=>new URL(f,scope).href);
+const assets = ['index.html','manifest.webmanifest','icons/icon-192.png?v=2.23','icons/icon-512.png?v=2.23'].map(f=>new URL(f,scope).href);
 self.addEventListener('install', event => {
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
