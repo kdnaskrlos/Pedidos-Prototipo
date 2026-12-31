@@ -1,5 +1,5 @@
 # Comic Shop · Pedidos (prototipo)
-Maqueta v2.30, independiente de la app operativa y sin Firebase. Datos de prueba.
+Maqueta v2.31, independiente de la app operativa y sin Firebase. Datos de prueba.
 Para GitHub Pages, publicar desde main / (root). No sustituir el repositorio de producción.
 Cada actualización reemplaza index.html y cambia VERSION en sw.js. El navegador obtiene la nueva versión al volver a cargar la aplicación con conexión; no se recarga mientras se edita. Los cambios locales de pedidos de esta maqueta no son datos de producción.
 Para probar localmente: python -m http.server 8000 (desde esta carpeta) y abrir http://localhost:8000.
@@ -28,3 +28,5 @@ Reglas v2.28: agenda de registro precargada y reutilizable, ventana centrada con
 Reglas v2.29: sin separador entre notas y montos en Pago; el calendario conserva su contenido durante la salida; Hoy usa texto amarillo oscuro #8A7400 (indicador #EAB308 sin cambios); Deshacer sin Rehacer; Clientes sustituye Ajustes en navegación y comparte icono con selección de cliente; Ajustes se traslada a Más. Ambos apartados pendientes. Las listas de Pago y ficha agrupan prendas de atributos, nota y precio unitario idénticos, sin modificar las tarjetas editables ni los importes.
 
 Regla v2.30: selectores segmentados de tipo de pedido (Registro y Pedidos) usan radio exterior de tarjeta 16 px y radio interior de control 12 px, con relleno de 4 px. El indicador animado toma el mismo radio del botón activo. Se conservan dimensiones y espaciados.
+
+Reglas v2.31: icono Clientes una sola figura; lista de clientes con scroll fino y búsqueda; alta, edición, eliminación confirmada y almacenamiento local compartido con el selector del registro. Nuevos clientes escritos al guardar un pedido se incorporan sin duplicar coincidencias nombre/teléfono; edición/eliminación de ficha cliente no reescribe pedidos históricos. Hoy usa exactamente el color del indicador #EAB308; sin hover persistente en gestos táctiles de Mostrar todo y Añadir prenda; menú Más sin cabecera ni X, conserva gesto, Atrás y cierre fuera.
