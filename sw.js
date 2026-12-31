@@ -1,5 +1,5 @@
 const PREFIX = 'comic-shop-pedidos-prototipo-';
-const VERSION = '2.28-pwa.1';
+const VERSION = '2.29-pwa.1';
 const CACHE = PREFIX + VERSION;
 const scope = self.registration.scope;
 const index = new URL('./index.html', scope).href;
