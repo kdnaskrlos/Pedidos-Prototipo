@@ -1,5 +1,5 @@
 # Comic Shop · Pedidos (prototipo)
-Maqueta v2.25, independiente de la app operativa y sin Firebase. Datos de prueba.
+Maqueta v2.26, independiente de la app operativa y sin Firebase. Datos de prueba.
 Para GitHub Pages, publicar desde main / (root). No sustituir el repositorio de producción.
 Cada actualización reemplaza index.html y cambia VERSION en sw.js. El navegador obtiene la nueva versión al volver a cargar la aplicación con conexión; no se recarga mientras se edita. Los cambios locales de pedidos de esta maqueta no son datos de producción.
 Para probar localmente: python -m http.server 8000 (desde esta carpeta) y abrir http://localhost:8000.
@@ -18,3 +18,5 @@ Reglas v2.24 (prevalecen sobre versiones anteriores): paleta neutra de 9 tonos: 
 
 Reglas v2.25 (prevalecen sobre referencias anteriores): escala de nueve grises puros RGB R=G=B: #161616 texto principal; #191919 navegación y acción; #282828 selección oscura; #505050 iconos; #707070 texto secundario; #A0A0A0 deshabilitados y bordes de control; #D0D0D0 iconos tenues e indicador de pedidos normales; #E5E5E5 bordes y separadores; #F3F3F3 fondos suaves. Se mantienen los colores semánticos, blanco, ilustraciones y colores de prendas. Toast: #F3F3F3 / #161616 / #505050. «Prendas totales: N» en Pago y ficha usa texto principal #161616, 14/20 px, peso 600. Sin cambios en dimensiones, espaciados, tipografía ni reglas funcionales.
 Avisos de Inicio: la tipografía, iconos y contador adicional del aviso informativo activo y los contadores de Seguimiento (por avisar y recordar retiro) comparten naranja oscuro #9A3412; se mantienen los fondos originales, los estados y el texto neutro de las filas.
+
+Reglas v2.26: todos los avisos emergentes (toast), incluidos registro, ficha móvil/escritorio y agenda, usan fondo negro #191919, texto y acciones blancas #FFFFFF y radio de pastilla 999 px. Se mantienen tiempos, posición, gestos de descarte y comportamiento; los avisos informativos integrados en Inicio y los modales no cambian de fondo.
