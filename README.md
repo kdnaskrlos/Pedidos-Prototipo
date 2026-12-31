@@ -1,5 +1,5 @@
 # Comic Shop · Pedidos (prototipo)
-Maqueta v2.34, independiente de la app operativa y sin Firebase. Datos de prueba.
+Maqueta v2.35, independiente de la app operativa y sin Firebase. Datos de prueba.
 Para GitHub Pages, publicar desde main / (root). No sustituir el repositorio de producción.
 Cada actualización reemplaza index.html y cambia VERSION en sw.js. El navegador obtiene la nueva versión al volver a cargar la aplicación con conexión; no se recarga mientras se edita. Los cambios locales de pedidos de esta maqueta no son datos de producción.
 Para probar localmente: python -m http.server 8000 (desde esta carpeta) y abrir http://localhost:8000.
@@ -36,3 +36,5 @@ Regla v2.32: en ficha móvil, el importe único se alinea con la última línea 
 Reglas v2.33: ficha móvil con separación de 24 px entre sectores y 12 px debajo de cabecera fija; compactas vacías de prendas centradas. Selector fecha no enfoca Cancelar al abrir. Clientes sin scroll interno en directorio y selector, filas de 64 px mínimo con inicial circular; la ventana de ficha de cliente es de lectura con WhatsApp, editar y eliminar con confirmación. El botón flotante + añade cliente sin sustituir Nuevo pedido. WhatsApp real para contactos guardados; los contactos ficticios conservan el modo de prueba.
 
 Reglas v2.34: Pago aplica 24 px uniformes entre lista, referencias, notas y pago sin relleno adicional; selector de tipo en Datos usa la misma transición por recorte, 320 ms, que Pedidos, conserva foco y respeta reducción de movimiento. FAB Clientes circular negro con + blanco y entrada suave sin desplazar el anclaje fijo. Ficha de cliente con número bajo nombre, WhatsApp ancho completo y acciones originales. Avisos informativos vigentes visibles en Inicio para ambos roles; apertura de solo lectura y gestión administrativa desde Seguimiento.
+
+- v2.35: El FAB negro de clientes usa el icono + blanco puro, exento del gris general. En la ficha de cliente se usa separación de 16 px entre identidad y WhatsApp, con separador recto antes de acciones. En avisos y cambios del equipo, Atrás se ubica a la izquierda de la acción principal; la eliminación del aviso permanece debajo de las acciones del editor.
