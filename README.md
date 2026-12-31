@@ -1,5 +1,5 @@
 # Comic Shop · Pedidos (prototipo)
-Maqueta v2.26, independiente de la app operativa y sin Firebase. Datos de prueba.
+Maqueta v2.27, independiente de la app operativa y sin Firebase. Datos de prueba.
 Para GitHub Pages, publicar desde main / (root). No sustituir el repositorio de producción.
 Cada actualización reemplaza index.html y cambia VERSION en sw.js. El navegador obtiene la nueva versión al volver a cargar la aplicación con conexión; no se recarga mientras se edita. Los cambios locales de pedidos de esta maqueta no son datos de producción.
 Para probar localmente: python -m http.server 8000 (desde esta carpeta) y abrir http://localhost:8000.
@@ -20,3 +20,5 @@ Reglas v2.25 (prevalecen sobre referencias anteriores): escala de nueve grises p
 Avisos de Inicio: la tipografía, iconos y contador adicional del aviso informativo activo y los contadores de Seguimiento (por avisar y recordar retiro) comparten naranja oscuro #9A3412; se mantienen los fondos originales, los estados y el texto neutro de las filas.
 
 Reglas v2.26: todos los avisos emergentes (toast), incluidos registro, ficha móvil/escritorio y agenda, usan fondo negro #191919, texto y acciones blancas #FFFFFF y radio de pastilla 999 px. Se mantienen tiempos, posición, gestos de descarte y comportamiento; los avisos informativos integrados en Inicio y los modales no cambian de fondo.
+
+Reglas v2.27: tarjeta compacta de registro de prendas: chevron arriba a la derecha, precio abajo a la derecha; título, metadatos y nota adicional en una línea cada uno (elipsis solo cuando no caben; contenido completo al expandir). Las notas automáticas de Pago y ficha muestran el dato adicional naranja inmediatamente después de la etiqueta, con salto de línea natural; en Pago sigue siendo editable y Enter crea la siguiente viñeta manual. No se modifica la edición de prendas ni la nota manual.
