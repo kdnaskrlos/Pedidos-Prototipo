@@ -1,5 +1,5 @@
 # Comic Shop · Pedidos (prototipo)
-Maqueta v2.36, independiente de la app operativa y sin Firebase. Datos de prueba.
+Maqueta v2.37, independiente de la app operativa y sin Firebase. Datos de prueba.
 Para GitHub Pages, publicar desde main / (root). No sustituir el repositorio de producción.
 Cada actualización reemplaza index.html y cambia VERSION en sw.js. El navegador obtiene la nueva versión al volver a cargar la aplicación con conexión; no se recarga mientras se edita. Los cambios locales de pedidos de esta maqueta no son datos de producción.
 Para probar localmente: python -m http.server 8000 (desde esta carpeta) y abrir http://localhost:8000.
@@ -40,3 +40,12 @@ Reglas v2.34: Pago aplica 24 px uniformes entre lista, referencias, notas y pago
 - v2.35: El FAB negro de clientes usa el icono + blanco puro, exento del gris general. En la ficha de cliente se usa separación de 16 px entre identidad y WhatsApp, con separador recto antes de acciones. En avisos y cambios del equipo, Atrás se ubica a la izquierda de la acción principal; la eliminación del aviso permanece debajo de las acciones del editor.
 
 - v2.36: La acción de revisión del equipo se rotula Revisados. Los selectores de país de registro y clientes muestran únicamente el indicativo al estar cerrados, y código más país en sus opciones.
+
+## v2.37 — Consolidación UI/UX
+- Sistema compartido: design-system.css es la fuente de los tokens semánticos de las cinco vistas. Después de editarlo, ejecutar python scripts/sync-design.py; el HTML continúa siendo autónomo. Se preservan las nueve tonalidades neutras y los estados. Hoy conserva el punto amarillo #EAB308 y usa texto #806600 para legibilidad. Se unifican focos, bordes de campos, códigos de moneda y color de fechas.
+- Inicio incluye los siete días; agenda y selector de registro comparten indicadores y leyenda. Los indicadores neutros conservan gris claro con contorno. El calendario confirma el día elegido.
+- Pedidos: filtros en su propia fila, navegación lateral cuando faltan por mostrar, sin eliminar el orden personalizado. Se conserva el filtro de producción a tres días (incluidos vencidos), ahora «Producción urgente», pues no es equivalente a Todos.
+- Registro: los importes agrupados muestran subtotal y precio unitario cuando corresponda; ambos pasos cuentan las prendas iniciadas, no las vacías. Los totales quedan pendientes hasta completar los datos. Salir desde Prendas/Pago conserva borradores y confirmación vigente; errores solo al guardar con acceso directo a la etapa.
+- Clientes: WhatsApp verde, identificación accesible por nombre y teléfono; en escritorio la creación contextual es más prominente.
+- Equipo: revisión agrupada reversible durante 5 segundos. Avisos del sistema: posponer recordatorio de respaldo por 7 días, solo en almacenamiento local; no realiza un respaldo ni marca un respaldo real como efectuado.
+- Verificación: python scripts/test-ui.py comprueba los documentos embebidos y casos de lógica de registro/calendario. Los estilos históricos de disposición se conservan para evitar regresiones; la eliminación completa de reglas antiguas requiere una segunda revisión visual.

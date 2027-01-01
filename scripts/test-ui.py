@@ -1,0 +1,62 @@
+"""Regression checks for the standalone prototype. Requires Python 3 and Node.js."""
+import base64, json, re, subprocess, tempfile
+from pathlib import Path
+from importlib import import_module
+sync=import_module('sync-design')
+root=Path(__file__).resolve().parent.parent
+shell=(root/'index.html').read_text()
+def read_embed(html,key,b64=False):
+    value=json.loads(re.search(r'(?:const|let) '+key+r'\s*=\s*("(?:[^"\\]|\\.)*")',html)[1])
+    return base64.b64decode(value).decode() if b64 else value
+reg=read_embed(shell,'REGISTER_HTML_B64',True)
+agenda=read_embed(reg,'AGENDA_SOURCE',True)
+views={'shell':shell,'registration':reg,'agenda':agenda,'mobile-detail':read_embed(shell,'FICHA_HTML'),'desktop-detail':read_embed(shell,'FICHA_DESKTOP_HTML')}
+assert sync.sync_all(shell)==shell, 'Shared CSS must be synchronized'
+with tempfile.TemporaryDirectory() as t:
+    for name,html in views.items():
+        styles='\n'.join(re.findall(r'<style\b[^>]*>(.*?)</style>',html,re.S))
+        assert html.count('id="cs-shared-design"')==1
+        for token in sync.TOKENS:
+            assert len(re.findall(re.escape(token)+r'\s*:',styles))==1,(name,token)
+        for i,js in enumerate(re.findall(r'<script\b[^>]*>(.*?)</script>',html,re.S)):
+            file=Path(t)/f'{name}-{i}.js';file.write_text(js)
+            subprocess.run(['node','--check',file],check=True)
+    def line(html,start):
+        return next(x for x in html.splitlines() if x.startswith(start))
+    logic=[]
+    for start in ('function isPersonal','const completeItem','const itemHasData','const hasEnteredItem','const count','const title','const meta','function moneyValue','const fmt=','const paymentItems','const paymentCount','const amounts','function currencyText','function priceValid','function renderSummary'):
+        logic.append(line(reg,start))
+    logic.append(re.search(r'function groupedPaymentItems\(\)\{.*?\n\}',reg,re.S)[0])
+    logic.append(line(reg,'const COUNTRIES='))
+    logic.append(re.search(r'const fullPhone=.*?\n\};',reg,re.S)[0])
+    tests=r'''
+const assert=require('node:assert/strict');
+const state={type:'personal',source:'tienda',currency:'COP',deposit:'20000',items:[]};
+const esc=s=>String(s);const nodes={summary:{innerHTML:''}};const $=id=>nodes[id];const updateTotals=()=>{};
+const blank={id:'a',prenda:'',etiqueta:'',talla:'',horma:'',color:'',qty:1,note:'',price:''};
+const garment={...blank,prenda:'Franela',etiqueta:'AS',talla:'M',horma:'Caballero',color:'Negro',price:'30000',qty:2};
+state.items=[blank];assert.equal(count(),0);assert.equal(paymentCount(),0);assert.equal(amounts().total,0);renderSummary();assert(!nodes.summary.innerHTML.includes('summary-row'));
+state.items=[{...blank,qty:2}];assert.equal(count(),2);assert.equal(paymentCount(),2);assert(amounts().pending);assert(Number.isNaN(amounts().total));renderSummary();assert(nodes.summary.innerHTML.includes('Pendiente'));assert(nodes.summary.innerHTML.includes('Prenda sin completar'));
+state.items=[garment,{...garment,id:'b',qty:1}];assert.equal(groupedPaymentItems().length,1);assert.equal(groupedPaymentItems()[0].qty,3);assert.equal(count(),3);assert.equal(paymentCount(),3);assert.equal(amounts().total,9000000);assert.equal(amounts().balance,7000000);renderSummary();assert(nodes.summary.innerHTML.includes('90.000'));assert(nodes.summary.innerHTML.includes('c/u 30.000'));
+state.items=[{...garment,qty:1}];renderSummary();assert(!nodes.summary.innerHTML.includes('c/u'));assert(nodes.summary.innerHTML.includes('30.000'));
+state.items=[garment,{...garment,id:'b',note:'otra nota'},{...garment,id:'c',price:'35000'}];assert.equal(groupedPaymentItems().length,3);assert.equal(amounts().total,19000000);
+state.items=[garment,{...blank,id:'b',color:'Azul'}];assert.equal(paymentCount(),3);assert(amounts().pending);assert(Number.isNaN(amounts().total));renderSummary();assert(nodes.summary.innerHTML.includes('Pendiente'));
+assert(fullPhone('0414 000 0000','58').ok);assert(fullPhone('4140000000','58').ok);assert.equal(fullPhone('0414 000 0000','58').international,'+584140000000');assert(!fullPhone('0414000000','58').ok);assert(!fullPhone('41400000000','58').ok);
+console.log('Registration: counts, grouped subtotal, notes, unit price, pending totals, and phone passed');
+'''
+    file=Path(t)/'register-tests.js';file.write_text('\n'.join(logic)+'\n'+tests)
+    subprocess.run(['node',file],check=True)
+    for name,html in [('shell',shell),('agenda',agenda)]:
+        week=line(html,'const weekDates=')
+        date=line(html,'const localDate=')
+        dates=line(html,'const today=').replace('localDate(new Date())',"'2027-01-03'")
+        file=Path(t)/f'{name}-week.js';file.write_text(date+'\n'+dates+'\n'+week+"\nrequire('node:assert/strict').deepEqual(weekDates(),['2026-12-28','2026-12-29','2026-12-30','2026-12-31','2027-01-01','2027-01-02','2027-01-03']);console.log('Calendar: Monday through Sunday passed')")
+        subprocess.run(['node',file],check=True)
+    # Same semantic deadlines and the yellow text meets WCAG regular-text contrast.
+    def lum(hexcode):
+        vals=[int(hexcode[i:i+2],16)/255 for i in (1,3,5)]
+        return sum(w*(v/12.92 if v<=.04045 else ((v+.055)/1.055)**2.4) for w,v in zip((.2126,.7152,.0722),vals))
+    ratio=(lum('#FEF9C3')+.05)/(lum('#806600')+.05)
+    assert ratio>=4.5,ratio
+    print(f'Today text contrast: {ratio:.2f}:1')
+print('All five documents: JS syntax and shared-token sync passed.')

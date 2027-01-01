@@ -1,0 +1,73 @@
+/* Comic Shop — semantic tokens shared by the shell, register, agenda and detail.
+   The standalone HTML embeds this file; scripts/sync-design.py performs the sync. */
+:root{
+  --cs-text:#161616;
+  --cs-action:#191919;
+  --cs-action-hover:#282828;
+  --cs-secondary:#505050;
+  --cs-muted:#707070;
+  --cs-gray-mid:#A0A0A0;
+  --cs-future-dot:#D0D0D0;
+  --cs-line:#E5E5E5;
+  --cs-surface-subtle:#F3F3F3;
+  --cs-surface:#FFFFFF;
+  --cs-on-action:#FFFFFF;
+  --cs-icon-neutral:var(--cs-secondary);
+  --cs-field-border:var(--cs-muted);
+  --cs-focus-visible:var(--cs-secondary);
+  --cs-brand:#F97316;
+  --cs-overdue:#C62828;
+  --cs-overdue-text:var(--cs-overdue);
+  --cs-overdue-soft:#FEF2F2;
+  --cs-today-dot:#EAB308;
+  --cs-today-text:#806600;
+  --cs-today-soft:#FEF9C3;
+  --cs-success:#047857;
+  --cs-pickup:#722ED1;
+  --cs-toast-bg:var(--cs-action);
+  --cs-toast-text:var(--cs-on-action);
+  --cs-toast-action:var(--cs-on-action);
+}
+/* Keyboard focus is visible; a pointer tap never leaves a decorative ring. */
+:root :is(button,input,select,textarea,a[href],[contenteditable]):focus-visible{
+  outline:2px solid var(--cs-focus-visible)!important;
+  outline-offset:2px!important;
+}
+:root :is(button,input,select,textarea,a[href],[contenteditable]):focus:not(:focus-visible){outline:none!important}
+:root :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,.cs-input,.pick,.select-trigger):not([aria-invalid=true]):not(:disabled){
+  border-color:var(--cs-field-border);
+}
+:root :is(input,textarea)::placeholder{color:var(--cs-muted);opacity:1}
+:root textarea{resize:none}
+@media(prefers-reduced-motion:reduce){
+  :root :is(button,a,input,select,textarea){scroll-behavior:auto}
+}
+:root{
+  --cs-brand-hover:#EA580C;
+  --cs-brand-soft:#FFF7ED;
+  --cs-brand-text:#C2410C;
+  --cs-control-border:var(--cs-gray-mid);
+  --cs-focus:var(--cs-focus-visible);
+  --cs-icon-placeholder:var(--cs-future-dot);
+  --cs-modal-shade:rgba(0,0,0,.35);
+  --cs-success-dot:#059669;
+  --cs-success-hover:#E1F0EA;
+  --cs-success-soft:#EEF6F3;
+  --cs-surface-hover:var(--cs-line);
+}
+/* A single focus treatment on text fields/search wrappers; no double ring. */
+:root :is(.cs-input,.note-item,.client-field input,.client-field select,#edit-modal input,#edit-modal textarea,.notice-form textarea,.select-trigger):focus{
+  border-color:var(--cs-focus-visible);
+  box-shadow:none!important;
+}
+:root :is(.searchbox,.cs-search):focus-within{
+  border-color:var(--cs-focus-visible)!important;
+  box-shadow:0 0 0 2px var(--cs-line)!important;
+}
+:root :is(.searchbox,.cs-search) input:focus-visible{outline:none!important}
+:root :is(.nav-item,.mobile-nav,.btn.primary,.cs-btn[data-variant=primary],.client-fab,.undo-action):focus-visible{
+  outline-offset:-4px!important;
+  outline-color:var(--cs-on-action)!important;
+}
+:root :is(.date-chip,.agenda-cell,.day,.type-tab):focus-visible{outline-offset:-2px!important}
+:root :is(.note-item,.note-row textarea,.qty input):focus-visible{outline:2px solid var(--cs-focus-visible)!important;outline-offset:1px!important}
