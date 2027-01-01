@@ -94,3 +94,16 @@ for name in ['mobile-detail','desktop-detail']:
     assert 'id="utility-close"' in views[name]
 assert clean.process(shell)[0]==shell,'Historical cleanup must be idempotent'
 print('Approved v2.36 contract: 1,379 effective CSS declarations and original filter functions; shared confirmation variants; cleanup idempotence passed.')
+
+# Structural contract: every document owns a single canonical layout layer.
+roles={'shell':'shell','registration':'registration','agenda':'agenda','mobile-detail':'mobile-detail','desktop-detail':'desktop-detail'}
+for name,h in views.items():
+    assert re.search(r'<body\b[^>]*data-cs-view="'+roles[name]+r'"',h),name
+    assert h[:h.index('</head>')].count('--cs-section-gap:')==1,name
+for role in ('--cs-row-avatar','--cs-dialog-body-gap','--cs-list-qty','--cs-row-gap','--cs-copy-gap'):
+    assert role+':' in sync.CSS,role
+assert '.topbar .heading-line{align-items:baseline' in sync.CSS
+assert 'align-self:last baseline' in sync.CSS
+assert 'body[data-cs-view="registration"] #pago.pay-page{gap:var(--cs-section-gap)}' in sync.CSS
+assert 'body[data-cs-view="registration"] #contactResults .contact' in sync.CSS
+print('Structural contract: document scoping, common spacing, baseline and customer list passed.')

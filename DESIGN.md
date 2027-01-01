@@ -1,4 +1,4 @@
-# Contrato de diseño vigente · v2.38.1
+# Contrato de diseño vigente · v2.39.0
 
 Esta es la única especificación activa. La base visual de los elementos protegidos es v2.36, no los experimentos posteriores. Los tokens numéricos y cromáticos están en design-system.css. Se conservan las variaciones deliberadas por pantalla y estado, no diferencias accidentales.
 
@@ -36,3 +36,11 @@ Esta es la única especificación activa. La base visual de los elementos proteg
 
 ## Regla contra regresiones
 No cambiar una familia por un caso aislado. Cuando un componente tenga una variante nueva, registrar propósito, parámetros y pantallas. Evitar reintroducir salidas eliminadas, focos nuevos, contornos de indicadores, barras de filtros alternativas, barras de scroll, paletas azules, referencias compactas sin aprobación, parpadeos de ventanas o avisos innecesarios.
+
+## Contrato estructural v2.39
+- Cabecera de escritorio: título y conexión comparten baseline; punto centrado respecto al texto de estado. En móvil fecha y conexión permanecen en la segunda fila, con truncamiento de fecha cuando sea imprescindible.
+- Geometría de modales ordinarios: 20 px de margen horizontal, cuerpo 16 px vertical y gap 16 px; pie 12 px arriba / 16 px abajo / 8 px entre acciones. Los botones de cierre tienen área de 44 px. Confirmaciones destructivas conservan su estructura; agenda de registro y paneles especializados conservan su layout y scroll.
+- Directorio y selector de clientes: inicial de 40 px, fila mínimo 64 px, separación 12 px y texto con interlínea de bloque de 4 px. El campo compuesto de cliente en Datos no es una fila de listado.
+- Prendas: cantidad ocupa columna de 20 px y descripción comienza después de 12 px de separación en resumen móvil y ficha móvil; precio o c/u usa última baseline. Card compacta vacía centrada; con datos, chevron arriba y precio abajo. Precio editable alineado a la izquierda; lectura numérica a la derecha. La ficha de escritorio conserva sus columnas de precio unitario y total.
+- Ritmo: 24 px de separación entre sectores de ficha y Pago, 16 px entre filas del resumen de prendas; notas con sangría compartida y sin alterar su proceso de edición. Los botones inferiores de registro comparten una geometría entre pasos.
+- Los roles de documento se declaran con `data-cs-view`; las reglas comunes viven en design-system.css. No duplicar una regla de geometría en un estilo local; migrar su propiedad al componente compartido o documentar una variante necesaria.

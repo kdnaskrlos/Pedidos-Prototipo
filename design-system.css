@@ -163,3 +163,134 @@ dialog.cs-confirm.utility-dialog #utility-message{padding:16px var(--cs-space-mo
 dialog.cs-confirm :is(.dialog-top,.modal-head,.utility-head) :is(.iconbtn,.icon-button,.utility-close){width:var(--cs-size-action);height:var(--cs-size-action);flex:none}
 dialog.cs-confirm .utility-danger svg,dialog.cs-confirm .cs-btn[data-variant="danger-solid"] svg{width:16px;height:16px;flex:none;color:inherit!important;stroke:currentColor}
 @media(min-width:768px){dialog.integrated-order-sheet.cs-utility-open[open]{box-shadow:0 0 0 100vmax var(--cs-modal-shade)!important}}
+
+/* Structural contract — one source for the five documents.
+   Deliberate variants: dense suggestion rows, seven-column calendar, bottom
+   sheet, side drawer and calendar picker. No paint/focus/motion changes. */
+:root{
+  --cs-section-gap:var(--cs-s-24);
+  --cs-row-gap:var(--cs-s-12);
+  --cs-row-inset:var(--cs-s-4);
+  --cs-row-min:var(--cs-s-64);
+  --cs-row-avatar:var(--cs-s-40);
+  --cs-copy-gap:var(--cs-s-4);
+  --cs-dialog-body-gap:var(--cs-s-16);
+  --cs-dialog-body-block:var(--cs-s-16);
+  --cs-dialog-footer-top:var(--cs-s-12);
+  --cs-dialog-footer-bottom:var(--cs-s-16);
+  --cs-list-qty:var(--cs-s-20);
+  --cs-list-gap:var(--cs-s-12);
+}
+/* Header: baseline for the two text runs; dot optically centered in the status. */
+@media(min-width:768px){
+  .topbar .heading-line{align-items:baseline;gap:var(--cs-s-12)}
+  .topbar .top-left .connection{align-items:baseline}
+  .topbar .connection-dot{align-self:center;flex:none}
+}
+@media(max-width:767px){
+  .topbar .top-left .header-date{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar .top-left:has(.connection.offline){grid-template-rows:auto auto}
+  .topbar .top-left:has(.connection.offline) .header-date{grid-column:3;grid-row:2;padding-inline-start:var(--cs-s-4)}
+  .topbar .top-left:has(.connection.offline) .mobile-brandmark{grid-row:1/span 2}
+}
+/* Normal windows — the same body and action axes in shell and registration.
+   Utility windows use the equivalent roles. Specialized views retain their
+   own overflow and column arrangement, not their own spacing scale. */
+dialog:is(#dialog,#teamParentDialog):not(.more-drawer,.integrated-order-sheet,.order-sheet,.agenda-picker,.agenda-window,.cs-confirm) > :is(.dialog-body,.modal-body){
+  padding:var(--cs-dialog-body-block) var(--cs-space-modal);gap:var(--cs-dialog-body-gap)
+}
+dialog:is(#dialog,#teamParentDialog):not(.more-drawer,.integrated-order-sheet,.order-sheet,.agenda-picker,.agenda-window,.cs-confirm) > .dialog-footer{
+  padding:var(--cs-dialog-footer-top) var(--cs-space-modal) var(--cs-dialog-footer-bottom);gap:var(--cs-gap-actions)
+}
+dialog:is(#dialog,#teamParentDialog):not(.more-drawer,.integrated-order-sheet,.order-sheet,.agenda-picker,.agenda-window,.cs-confirm) .modal-body > .modal-actions{
+  gap:var(--cs-gap-actions);margin:0;padding-block-start:var(--cs-dialog-footer-top)
+}
+dialog:is(#dialog,#teamParentDialog):not(.more-drawer,.integrated-order-sheet,.order-sheet,.agenda-picker,.agenda-window,.notice-stepper-dialog) > :is(.dialog-top,.modal-head){
+  align-items:center;justify-content:space-between
+}
+dialog:is(#dialog,#teamParentDialog):not(.more-drawer,.integrated-order-sheet,.order-sheet,.agenda-picker,.agenda-window) > :is(.dialog-top,.modal-head) > :is(.iconbtn,.icon-button){
+  width:var(--cs-size-action);height:var(--cs-size-action);flex:none
+}
+dialog.notice-stepper-dialog .dialog-top{grid-template-columns:var(--cs-size-action) minmax(0,1fr) var(--cs-size-action);gap:var(--cs-gap-actions)}
+/* Reusable list rows. Scope client-row to shell/agenda; registration uses
+   the same class for a compound form field and must not inherit list geometry. */
+body:is([data-cs-view="shell"],[data-cs-view="agenda"]) .client-row,
+body[data-cs-view="registration"] #contactResults .contact{
+  display:flex;align-items:center;gap:var(--cs-row-gap);min-height:var(--cs-row-min);
+  padding:var(--cs-s-12) var(--cs-row-inset);min-width:0;width:100%;flex-shrink:0
+}
+:is(.client-row,.contact) > :is(.client-avatar,.contact-avatar){
+  width:var(--cs-row-avatar);height:var(--cs-row-avatar);flex:none;display:grid;place-items:center
+}
+:is(.client-copy,.contact-copy){display:grid;gap:var(--cs-copy-gap);min-width:0;flex:1;text-align:left}
+:is(.client-copy,.contact-copy)>strong{min-width:0}
+:is(.client-copy,.contact-copy)>small{min-width:0;overflow-wrap:anywhere}
+body[data-cs-view="registration"] #contactResults{display:grid;gap:0;min-width:0}
+body[data-cs-view="registration"] #contactResults .contact-copy strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.followup .follow-list>.follow-item,
+.dialog-list>.team-change{align-items:center;gap:var(--cs-row-gap);padding-inline:var(--cs-row-inset)}
+:is(.follow-item,.comm-entry) :is(.follow-copy,.comm-copy){min-width:0}
+:is(.follow-item,.comm-entry)>.icon{flex:none;align-self:center}
+.client-view .client-view-contact{margin:0;padding:0}
+.client-view .client-view-identity{gap:var(--cs-row-gap);align-items:center}
+.client-view .client-view-copy{min-width:0;gap:var(--cs-copy-gap)}
+/* Drawer/toolbar/calendar controls retain their shape and animation. */
+.more-drawer :is(.follow-item,.menu-row,.more-item){align-items:center;gap:var(--cs-row-gap)}
+.agenda-weekdays,.agenda-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+.agenda-list-header{align-items:baseline}
+.metric .metric-icon{flex:none;align-self:flex-start}
+.metric .metric-text{min-width:0}
+.metric-count,.task-count.num,.orders-quantity.num{font-variant-numeric:tabular-nums}
+/* Registration + detail: one numeric and description alignment contract.
+   Keep the desktop detail table's extra unit-price column. */
+.garment-bar{align-items:baseline;gap:var(--cs-gap-actions)}
+.compact-card>.compact-price{align-self:baseline;justify-self:end;font-variant-numeric:tabular-nums}
+.compact-card>.icon{align-self:start;justify-self:end}
+.compact-card:not(:has(.metadata,.note-preview,.compact-price))>.icon{align-self:center}
+.compact-card:not(:has(.metadata,.note-preview,.compact-price))>.compact-title{align-self:center}
+.compact-card .qty-badge{align-self:center}
+.compact-card .metadata,.compact-card .note-preview{min-width:0;align-self:baseline}
+.compact-card .compact-title{min-width:0}
+body[data-cs-view="registration"] .garment-price-field .price-control>input{text-align:left;font-variant-numeric:tabular-nums}
+body[data-cs-view="registration"] .summary-row,
+body[data-cs-view="mobile-detail"] #garments-list>.garment-list-row{
+  grid-template-columns:var(--cs-list-qty) minmax(0,1fr) minmax(0,max-content);
+  column-gap:var(--cs-list-gap);align-items:start;min-width:0
+}
+.summary-row>.summary-description,.summary-row>.price-col,
+#garments-list :is(.garment-meta,.garment-extra,.garment-total,.garment-unit,.desktop-garment-unit,.desktop-garment-total){
+  align-self:end;align-self:last baseline;min-width:0
+}
+.summary-row .price-col{max-width:134px;text-align:right;font-variant-numeric:tabular-nums}
+.summary-row .row-total{white-space:nowrap;overflow-wrap:normal}
+@media(max-width:359px){
+  .summary-row .price-col{max-width:110px}
+  .summary-row .row-total{white-space:normal;overflow-wrap:normal}
+}
+:is(.summary-row,.garment-list-row) :is(.price-col,.garment-unit,.garment-total,.desktop-garment-unit,.desktop-garment-total),
+:is(.total-row,.payment-total-row) strong{font-variant-numeric:tabular-nums}
+:is(.total-row,.payment-total-row){align-items:baseline;justify-content:space-between;gap:var(--cs-gap-actions)}
+body[data-cs-view="mobile-detail"] .order-payment-actions{
+  margin-inline:var(--cs-s-16);padding-inline:0;gap:var(--cs-gap-actions)
+}
+body[data-cs-view="mobile-detail"] .order-sheet-body{padding-inline:var(--cs-s-16)}
+body[data-cs-view="mobile-detail"] .order-sheet-body>section:not([hidden])~section:not([hidden]):not(.cs-no-references){
+  margin-top:var(--cs-section-gap)!important
+}
+body[data-cs-view="registration"] .pay-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cs-row-gap)}
+:is(.notes-card,.order-notes-card){min-width:0}
+.hero-person{align-items:center}
+/* Shared vertical rhythm, without altering the reference strip's approved
+   overflow behavior or the visual placeholder states. */
+body[data-cs-view="registration"] #pago.pay-page{gap:var(--cs-section-gap)}
+body[data-cs-view="registration"] .summary-list{gap:var(--cs-s-16)}
+body[data-cs-view="registration"] .footer{gap:var(--cs-row-gap)}
+body[data-cs-view="registration"] .steps{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-cs-view="registration"] .step{justify-items:center;align-content:start}
+body[data-cs-view="registration"] .ref-strip{gap:var(--cs-row-gap)}
+body[data-cs-view="registration"] .notes-auto li,
+body[data-cs-view="registration"] .note-row{grid-template-columns:var(--cs-s-8) minmax(0,1fr);gap:var(--cs-gap-actions);align-items:start}
+body:is([data-cs-view="shell"],[data-cs-view="agenda"]) .shared-order-identity{min-width:0;align-items:center}
+body:is([data-cs-view="shell"],[data-cs-view="agenda"]) .shared-order-identity>.thumb{flex:none;display:grid;place-items:center}
+body:is([data-cs-view="shell"],[data-cs-view="agenda"]) .shared-order-identity .mini-name{min-width:0}
+.mobilebar .mobile-nav:not(.new){align-items:center;justify-content:center}
