@@ -107,3 +107,7 @@ assert 'align-self:last baseline' in sync.CSS
 assert 'body[data-cs-view="registration"] #pago.pay-page{gap:var(--cs-section-gap)}' in sync.CSS
 assert 'body[data-cs-view="registration"] #contactResults .contact' in sync.CSS
 print('Structural contract: document scoping, common spacing, baseline and customer list passed.')
+assert '.client-view .client-view-copy{display:grid;min-width:0;flex:1;gap:var(--cs-copy-gap)}' in sync.CSS
+assert '<strong>'+chr(39)+'+esc(c.name)+'+chr(39)+'</strong><span>'+chr(39)+'+esc(phone)+'+chr(39)+'</span>' in shell
+assert "Se eliminará a '+esc(c.name)+'. Sus pedidos se conservarán." in shell
+print('Client modal: stacked identity, concise confirmation, and shared layout passed.')

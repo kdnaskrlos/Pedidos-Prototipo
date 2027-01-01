@@ -233,7 +233,7 @@ body[data-cs-view="registration"] #contactResults .contact-copy strong{white-spa
 :is(.follow-item,.comm-entry)>.icon{flex:none;align-self:center}
 .client-view .client-view-contact{margin:0;padding:0}
 .client-view .client-view-identity{gap:var(--cs-row-gap);align-items:center}
-.client-view .client-view-copy{min-width:0;gap:var(--cs-copy-gap)}
+.client-view .client-view-copy{display:grid;min-width:0;flex:1;gap:var(--cs-copy-gap)}
 /* Drawer/toolbar/calendar controls retain their shape and animation. */
 .more-drawer :is(.follow-item,.menu-row,.more-item){align-items:center;gap:var(--cs-row-gap)}
 .agenda-weekdays,.agenda-grid{grid-template-columns:repeat(7,minmax(0,1fr))}

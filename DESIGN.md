@@ -1,4 +1,4 @@
-# Contrato de diseño vigente · v2.39.0
+# Contrato de diseño vigente · v2.39.1
 
 Esta es la única especificación activa. La base visual de los elementos protegidos es v2.36, no los experimentos posteriores. Los tokens numéricos y cromáticos están en design-system.css. Se conservan las variaciones deliberadas por pantalla y estado, no diferencias accidentales.
 
@@ -31,7 +31,7 @@ Esta es la única especificación activa. La base visual de los elementos proteg
 - Registro: Datos/Prendas/Pago; sin cabecera de Nuevo pedido, sin X ni ghost Salir adicional. Atrás retorna etapa y Cancelar en Datos; Back del dispositivo conserva el borrador según flujo existente. Paso libre; errores únicamente al guardar. Personalizado muestra materiales y origen; país predeterminado +58, acepta cero nacional, valida diez dígitos tras normalizar; país no se muestra en selector cerrado. Notas autoexpanden, Enter genera viñeta solo durante edición, se eliminan filas vacías sin popup. Nombre y diseño capitalizados con conectores naturales.
 - Prendas: tarjeta nueva expandida al ingresar; contraer/mostrar todo; contador fijo a la izquierda; opciones en ventanas comunes; color en 3 columnas; textos de opciones en una línea con elipsis. Precio unitario editable aquí; moneda común COP de inicio. Compacta vacía centrada; con datos precio abajo, chevron arriba.
 - Pago: lista antes de referencias/notas y montos; prendas idénticas se agrupan respetando notas/precio. No aparece fila vacía ni ceros de placeholder de pago; total/subtotal/c-u coherentes. Referencias con + en primer hueco habilitado, restantes icono imagen gris tenue; notas automáticas editables con dato adicional naranja oscuro en flujo de texto. Sin separador entre notas y montos. Guardar sin modal final.
-- Clientes: directorio y lista de selección enlazados; inicial circular, nombre y teléfono; directorio con FAB. Ficha de lectura con botón WhatsApp verde ancho completo; ghost eliminar y principal editar. Eliminación confirmada con el mismo patrón que aviso y pedido; no modificar pedidos históricos.
+- Clientes: directorio y lista de selección enlazados; inicial circular, nombre y teléfono; directorio con FAB. Ficha de lectura con el teléfono en una segunda línea debajo del nombre, botón WhatsApp verde ancho completo; ghost eliminar y principal editar. Eliminación confirmada con el mismo patrón que aviso y pedido; texto breve con el nombre del cliente y la aclaración de que sus pedidos se conservan; no modificar pedidos históricos.
 - Avisos y equipo: administrar aviso por item, eliminar dentro del editor; confirmar con rojo sólido primero. Activar/desactivar sin toast. Listados y separadores comunes; equipo muestra quién editó y cambios en hasta tres líneas con hora al final y sin código; Revisados cierra y notifica.
 
 ## Regla contra regresiones
