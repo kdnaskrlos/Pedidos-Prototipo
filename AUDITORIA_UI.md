@@ -1,4 +1,4 @@
-# Auditoría de consolidación · v2.38
+# Auditoría de consolidación · v2.38.1
 
 Alcance: cinco documentos reales del prototipo (shell, registro, agenda de registro, ficha móvil y ficha escritorio), sus CSS, marcado y lógica. Referencia v2.36 del repositorio: blob 8417cb02efed8de5f2794f7223fd0249e22cafee. No se ha modificado producción. Las diferencias de contexto legítimas no requieren que todos los componentes tengan la misma geometría.
 
@@ -25,3 +25,5 @@ Alcance: cinco documentos reales del prototipo (shell, registro, agenda de regis
 | Prevención | README contenía reglas contradictorias de versiones viejas | Contrato vigente único, fuente de tokens y prueba de regresión v2.36 |
 
 Verificación automática: sintaxis JS de los cinco documentos; sincronización de tokens e idempotencia de limpieza; 1.379 declaraciones efectivas de familias protegidas idénticas a v2.36; funciones originales de filtros; orden de confirmación y variantes; cantidades, totales, agrupación, teléfono, errores incompletos y semana lunes-domingo. La eliminación de todas las reglas históricas no demostrablemente redundantes no es segura: se conservaron las que podrían afectar cascada, comportamientos específicos o navegadores. Las pruebas estáticas no equivalen a una auditoría visual de cada combinación de resoluciones, teclado virtual, gestos táctiles y estados; se debe completar esa comprobación en dispositivos reales antes de declarar la consolidación final.
+
+Revisión visual v2.38: navegador de escritorio, cliente/ver/eliminar/cancelar, filtros originales, ficha de pedido/eliminar/conservar, pasos Datos/Prendas/Pago, calendario de registro en lectura. No se eliminaron registros. La ficha mostraba un doble divisor en la cabecera de confirmación y el oscurecimiento se cortaba al borde del iframe; v2.38.1 retira el divisor duplicado y extiende el fondo de la ventana; las confirmaciones llevan icono de papelera consistente. Se conservan las limitaciones de pruebas táctiles, teclado móvil y todas las combinaciones de resoluciones.

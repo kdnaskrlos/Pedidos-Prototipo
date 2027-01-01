@@ -1,4 +1,4 @@
-# Contrato de diseño vigente · v2.38
+# Contrato de diseño vigente · v2.38.1
 
 Esta es la única especificación activa. La base visual de los elementos protegidos es v2.36, no los experimentos posteriores. Los tokens numéricos y cromáticos están en design-system.css. Se conservan las variaciones deliberadas por pantalla y estado, no diferencias accidentales.
 

@@ -1,5 +1,5 @@
 # Comic Shop · Pedidos (prototipo)
-Versión **2.38**. Maqueta independiente de producción, sin Firebase y con datos de prueba. No sustituye ni modifica la app operativa.
+Versión **2.38.1**. Maqueta independiente de producción, sin Firebase y con datos de prueba. No sustituye ni modifica la app operativa.
 
 La instalación PWA se actualiza al volver a abrir o recargar con conexión. Publicación: GitHub Pages, rama main / raíz. Para probar: `python -m http.server 8000`.
 

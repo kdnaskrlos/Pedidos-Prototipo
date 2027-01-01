@@ -132,9 +132,7 @@ dialog.cs-confirm .modal-body:has(>.modal-actions)>p{padding-inline:var(--cs-spa
 dialog.cs-confirm :is(.btn,.cs-btn,.utility-danger,.utility-outline,.utility-primary){display:flex;align-items:center;justify-content:center;gap:var(--cs-gap-actions);width:100%;min-height:var(--cs-size-action);padding:8px 16px;border-radius:var(--cs-radius-control);font-size:var(--cs-font-action);line-height:var(--cs-line-action);font-weight:var(--cs-weight-action);white-space:normal;text-align:center}
 dialog.cs-confirm :is(.btn.outline,.cs-btn[data-variant="outline"],.utility-outline){color:var(--cs-text)!important;border:1px solid var(--cs-line);background:var(--cs-surface)}
 dialog.cs-confirm :is(.btn.outline,.cs-btn[data-variant="outline"],.utility-outline):hover{background:var(--cs-surface-hover)}
-dialog.cs-confirm.utility-dialog #utility-title{padding:16px var(--cs-space-modal);border-bottom:1px solid var(--cs-line)}
 dialog.cs-confirm.utility-dialog #utility-message{padding:16px var(--cs-space-modal)}
-dialog.cs-confirm.utility-dialog #utility-list:empty{display:none}
 /* Primary, outline, secondary and ghost variants. Compact and icon-only sizes
    remain controlled by their original component. */
 .btn.primary:not([data-act="new"]),.cs-btn:not([data-variant]),.cs-btn[data-variant="primary"],.utility-primary{background:var(--cs-action);color:var(--cs-on-action)!important;border-color:transparent;box-shadow:none}
@@ -160,3 +158,8 @@ dialog.cs-confirm.utility-dialog #utility-list:empty{display:none}
 .utility-dialog #utility-list:empty{display:none}
 .utility-dialog .utility-actions{margin:0;padding:12px var(--cs-space-modal) 16px;border-top:1px solid var(--cs-line);gap:var(--cs-gap-actions)}
 .utility-dialog .utility-actions button{padding:8px 16px;flex:1 1 0;min-width:0;white-space:normal;text-align:center;cursor:pointer}
+/* Match the modal's top-layer geometry and extend the nested shade outside its
+   desktop iframe so it never draws an obvious rectangular edge. */
+dialog.cs-confirm :is(.dialog-top,.modal-head,.utility-head) :is(.iconbtn,.icon-button,.utility-close){width:var(--cs-size-action);height:var(--cs-size-action);flex:none}
+dialog.cs-confirm .utility-danger svg,dialog.cs-confirm .cs-btn[data-variant="danger-solid"] svg{width:16px;height:16px;flex:none;color:inherit!important;stroke:currentColor}
+@media(min-width:768px){dialog.integrated-order-sheet.cs-utility-open[open]{box-shadow:0 0 0 100vmax var(--cs-modal-shade)!important}}
