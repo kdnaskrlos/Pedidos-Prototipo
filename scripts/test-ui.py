@@ -60,3 +60,37 @@ console.log('Registration: counts, grouped subtotal, notes, unit price, pending 
     assert ratio>=4.5,ratio
     print(f'Today text contrast: {ratio:.2f}:1')
 print('All five documents: JS syntax and shared-token sync passed.')
+
+# Approved v2.36 contract: compare the complete effective declaration map for
+# the protected families, including all media/supports contexts; not screenshots.
+import hashlib
+clean=import_module('consolidate-css')
+baseline=json.loads((root/'scripts'/'approved-ui-v236.json').read_text())
+protected=r'(?i)(focus|\.day-dot|\.deadline-dot|\.day-indicators|\.agenda-legend|\.date-chip|\.state-chips|\.type-tab|\.filters-bar|\.filter-right|\.cs-input|\.pick\b|\.searchbox|\.phone-row|\.select-trigger|\.client-field|textarea|input\[|\binput\b)'
+for name,h in views.items():
+    d={}
+    for m in clean.STYLE.finditer(h[:h.index('</head>')]):
+        if 'cs-shared-design' in m[1]:continue
+        for _,_,ctx,sel,ds in clean.rules(m[2]):
+            if re.search(protected,sel):
+                for _,_,prop,val in ds:d[(ctx,sel,prop)]=val
+    digest=hashlib.sha256(json.dumps(sorted((k,v) for k,v in d.items()),ensure_ascii=False).encode()).hexdigest()
+    assert [len(d),digest]==baseline[name],(name,'Protected approved rules changed',len(d),digest)
+    assert 'filter-scroll' not in h and 'exitRegistration' not in h,(name,'Rejected UI returned')
+for name,pattern in [('renderOrders',r'^function renderOrders\(.*?(?=\n(?:function |const |let |/\*|</script>)|\Z)'),('STATUS_FILTERS',r'^const STATUS_FILTERS=[^\n]+;$')]:
+    actual=hashlib.sha256(re.search(pattern,shell,re.M|re.S)[0].strip().encode()).hexdigest()
+    assert actual==baseline['filters_js'][name],(name,'Approved filter JS changed')
+assert '--cs-focus:#C2410C' in sync.CSS
+assert '--cs-today-dot:#EAB308' in sync.CSS
+assert '--cs-control-border:var(--cs-gray-mid)' in sync.CSS
+assert '--cs-gray-mid:#A0A0A0' in sync.CSS
+assert "btn('Eliminar cliente','client-delete-confirm','danger solid','trash'" in shell
+assert "btn('Eliminar aviso','confirm-delete-notice','danger solid','trash'" in shell
+assert "'client-delete-cancel','outline'" in shell
+assert "'cs-confirm'" in reg and 'id="confirmAction"' in reg
+for name in ['mobile-detail','desktop-detail']:
+    assert "classList.toggle('cs-confirm',destructive)" in views[name]
+    assert "actions.filter(a=>a[1]==='danger')" in views[name]
+    assert 'id="utility-close"' in views[name]
+assert clean.process(shell)[0]==shell,'Historical cleanup must be idempotent'
+print('Approved v2.36 contract: 1,379 effective CSS declarations and original filter functions; shared confirmation variants; cleanup idempotence passed.')

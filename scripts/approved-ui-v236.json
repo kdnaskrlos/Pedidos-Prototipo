@@ -1,0 +1,26 @@
+{
+  "shell": [
+    577,
+    "3fb648914fe7ab9c49d8e64328e9cdc38624821265c3c7f3f366906be030e541"
+  ],
+  "registration": [
+    204,
+    "2fb2992bf7c7885cdd38373faf5033e9caaabbbd6115791d5000bb9353e1aaa8"
+  ],
+  "agenda": [
+    522,
+    "fa34eb88a2ac6c15d09938182606527ce2f1b3eeddae074d126f4503105139c9"
+  ],
+  "mobile-detail": [
+    36,
+    "15452ad43b9a46d8b305eb3336a06f65322cb525898d5499a8360b5c2289526a"
+  ],
+  "desktop-detail": [
+    40,
+    "db86e36d33f4bd3122e72c45fa13775fa827af0ec71c699dcba9300fdbb9846b"
+  ],
+  "filters_js": {
+    "renderOrders": "bb88e49be3c50d2f881c2701010074708549b353286417c12106d3466a8a09c1",
+    "STATUS_FILTERS": "1bc4403ad9f860bcbf20009b4878ae5bd1b8f14a1ad25a6232996bcea09fcb67"
+  }
+}

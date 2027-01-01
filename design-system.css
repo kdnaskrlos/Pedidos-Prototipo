@@ -13,8 +13,6 @@
   --cs-surface:#FFFFFF;
   --cs-on-action:#FFFFFF;
   --cs-icon-neutral:var(--cs-secondary);
-  --cs-field-border:var(--cs-muted);
-  --cs-focus-visible:var(--cs-secondary);
   --cs-brand:#F97316;
   --cs-overdue:#C62828;
   --cs-overdue-text:var(--cs-overdue);
@@ -27,47 +25,138 @@
   --cs-toast-bg:var(--cs-action);
   --cs-toast-text:var(--cs-on-action);
   --cs-toast-action:var(--cs-on-action);
-}
-/* Keyboard focus is visible; a pointer tap never leaves a decorative ring. */
-:root :is(button,input,select,textarea,a[href],[contenteditable]):focus-visible{
-  outline:2px solid var(--cs-focus-visible)!important;
-  outline-offset:2px!important;
-}
-:root :is(button,input,select,textarea,a[href],[contenteditable]):focus:not(:focus-visible){outline:none!important}
-:root :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea,.cs-input,.pick,.select-trigger):not([aria-invalid=true]):not(:disabled){
-  border-color:var(--cs-field-border);
-}
-:root :is(input,textarea)::placeholder{color:var(--cs-muted);opacity:1}
-:root textarea{resize:none}
-@media(prefers-reduced-motion:reduce){
-  :root :is(button,a,input,select,textarea){scroll-behavior:auto}
-}
-:root{
+
   --cs-brand-hover:#EA580C;
   --cs-brand-soft:#FFF7ED;
   --cs-brand-text:#C2410C;
   --cs-control-border:var(--cs-gray-mid);
-  --cs-focus:var(--cs-focus-visible);
+  --cs-focus:#C2410C;
   --cs-icon-placeholder:var(--cs-future-dot);
   --cs-modal-shade:rgba(0,0,0,.35);
   --cs-success-dot:#059669;
   --cs-success-hover:#E1F0EA;
   --cs-success-soft:#EEF6F3;
   --cs-surface-hover:var(--cs-line);
+  --cs-modal-blur:2px;
+  /* Original scale, kept as the source for the existing five views. */
+  --cs-s-0:0px;
+  --cs-s-4:4px;
+  --cs-s-8:8px;
+  --cs-s-12:12px;
+  --cs-s-16:16px;
+  --cs-s-20:20px;
+  --cs-s-24:24px;
+  --cs-s-32:32px;
+  --cs-s-40:40px;
+  --cs-s-48:48px;
+  --cs-s-64:64px;
+  --cs-r-small:8px;
+  --cs-r-control:12px;
+  --cs-r-card:16px;
+  --cs-r-floating:24px;
+  --cs-r-pill:999px;
+  --cs-fs-caption:12px;
+  --cs-fs-body:14px;
+  --cs-fs-emphasis:16px;
+  --cs-fs-section:18px;
+  --cs-fs-title:24px;
+  --cs-fs-metric:36px;
+  --cs-lh-caption:16px;
+  --cs-lh-body:20px;
+  --cs-lh-emphasis:22px;
+  --cs-lh-section:24px;
+  --cs-lh-title:32px;
+  --cs-lh-metric:44px;
+  --cs-w-regular:400;
+  --cs-w-medium:500;
+  --cs-w-semibold:600;
+  --cs-w-bold:700;
+  --cs-t-fast:120ms;
+  --cs-t-exit:180ms;
+  --cs-t-normal:240ms;
+  --cs-t-smooth:320ms;
+  --cs-t-slow:var(--cs-t-smooth);
+  --cs-ease-standard:cubic-bezier(.2,0,0,1);
+  --cs-ease-enter:cubic-bezier(.05,.7,.1,1);
+  --cs-ease-exit:cubic-bezier(.3,0,.8,.15);
+  --cs-fast:var(--cs-t-fast);
+  --cs-exit:var(--cs-t-exit);
+  --cs-normal:var(--cs-t-normal);
+  --cs-smooth:var(--cs-t-smooth);
+  --cs-slow:var(--cs-t-slow);
+  --cs-ease:var(--cs-ease-standard);
+  --cs-enter-ease:var(--cs-ease-enter);
+  --cs-exit-ease:var(--cs-ease-exit);
+  --cs-shadow-card:0 1px 3px rgba(22,22,22,.04), 0 2px 8px rgba(22,22,22,.025);
+  --cs-shadow-floating:0 6px 20px rgba(22,22,22,.10);
+  --cs-shadow-dialog:0 16px 48px rgba(22,22,22,.16);
+  --cs-layout-controlMobile:44px;
+  --cs-layout-controlDesktop:40px;
+  --cs-layout-touchTarget:var(--cs-layout-controlMobile);
+  --cs-layout-modalBlur:var(--cs-modal-blur);
+  --cs-radius-control:var(--cs-r-control);
+  --cs-radius-modal:var(--cs-r-floating);
+  --cs-size-action:var(--cs-layout-touchTarget);
+  --cs-gap-actions:var(--cs-s-8);
+  --cs-space-modal:var(--cs-s-20);
+  --cs-font-action:var(--cs-fs-body);
+  --cs-line-action:var(--cs-lh-body);
+  --cs-weight-action:var(--cs-w-semibold);
+  --cs-font-modal-title:var(--cs-fs-section);
+  --cs-line-modal-title:var(--cs-lh-section);
+  --cs-shadow-confirm:var(--cs-shadow-dialog);
+  --cs-danger:var(--cs-overdue);
+  --cs-danger-hover:#991B1B;
+  --cs-danger-soft:var(--cs-overdue-soft);
 }
-/* A single focus treatment on text fields/search wrappers; no double ring. */
-:root :is(.cs-input,.note-item,.client-field input,.client-field select,#edit-modal input,#edit-modal textarea,.notice-form textarea,.select-trigger):focus{
-  border-color:var(--cs-focus-visible);
-  box-shadow:none!important;
-}
-:root :is(.searchbox,.cs-search):focus-within{
-  border-color:var(--cs-focus-visible)!important;
-  box-shadow:0 0 0 2px var(--cs-line)!important;
-}
-:root :is(.searchbox,.cs-search) input:focus-visible{outline:none!important}
-:root :is(.nav-item,.mobile-nav,.btn.primary,.cs-btn[data-variant=primary],.client-fab,.undo-action):focus-visible{
-  outline-offset:-4px!important;
-  outline-color:var(--cs-on-action)!important;
-}
-:root :is(.date-chip,.agenda-cell,.day,.type-tab):focus-visible{outline-offset:-2px!important}
-:root :is(.note-item,.note-row textarea,.qty input):focus-visible{outline:2px solid var(--cs-focus-visible)!important;outline-offset:1px!important}
+/* Actions: map the three existing markup conventions to the same variants.
+   Do not apply these styles to fields, filters, tabs, the stepper or the calendar. */
+.btn.danger:not(.solid):not(.primary):not(.text),
+.cs-btn[data-variant="danger"]{color:var(--cs-danger)!important;background:transparent;border-color:transparent;box-shadow:none}
+.btn.danger:not(.solid):not(.primary):not(.text):hover,
+.cs-btn[data-variant="danger"]:hover{background:var(--cs-danger-soft);border-color:transparent}
+.btn.danger.solid:not(.primary):not(.text),
+.cs-btn[data-variant="danger-solid"],.utility-danger{background:var(--cs-danger);color:var(--cs-on-action)!important;border-color:transparent;box-shadow:none}
+.btn.danger.solid:not(.primary):not(.text):hover,
+.cs-btn[data-variant="danger-solid"]:hover,.utility-danger:hover{background:var(--cs-danger-hover);border-color:transparent}
+.btn.danger .icon,.cs-btn[data-variant="danger"] .icon,.cs-btn[data-variant="danger-solid"] .icon{color:inherit!important;stroke:currentColor}
+/* The same destructive confirmation in Clientes, Avisos, Ficha and Registro. */
+dialog.cs-confirm{width:min(460px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:0;border:0;border-radius:var(--cs-radius-modal);background:var(--cs-surface);color:var(--cs-text);box-shadow:var(--cs-shadow-confirm);overflow:auto}
+dialog.cs-confirm :is(.dialog-top,.modal-head){display:flex;align-items:center;justify-content:space-between;gap:var(--cs-gap-actions);padding:16px var(--cs-space-modal);border-bottom:1px solid var(--cs-line);background:var(--cs-surface)}
+dialog.cs-confirm :is(.dialog-top h2,.modal-head h2,#utility-title){margin:0;font-size:var(--cs-font-modal-title);line-height:var(--cs-line-modal-title);font-weight:var(--cs-weight-action)}
+dialog.cs-confirm :is(.dialog-body,.modal-body){padding:16px var(--cs-space-modal);display:grid;gap:16px}
+dialog.cs-confirm :is(.dialog-body,.modal-body) p,dialog.cs-confirm #utility-message{margin:0;font-size:var(--cs-font-action);line-height:var(--cs-line-action);color:var(--cs-secondary)}
+dialog.cs-confirm :is(.dialog-footer,.modal-actions,.utility-actions){display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cs-gap-actions);margin:0;padding:12px var(--cs-space-modal) 16px;border-top:1px solid var(--cs-line)}
+dialog.cs-confirm .modal-body:has(>.modal-actions){padding:16px 0 0}
+dialog.cs-confirm .modal-body:has(>.modal-actions)>p{padding-inline:var(--cs-space-modal)}
+dialog.cs-confirm :is(.btn,.cs-btn,.utility-danger,.utility-outline,.utility-primary){display:flex;align-items:center;justify-content:center;gap:var(--cs-gap-actions);width:100%;min-height:var(--cs-size-action);padding:8px 16px;border-radius:var(--cs-radius-control);font-size:var(--cs-font-action);line-height:var(--cs-line-action);font-weight:var(--cs-weight-action);white-space:normal;text-align:center}
+dialog.cs-confirm :is(.btn.outline,.cs-btn[data-variant="outline"],.utility-outline){color:var(--cs-text)!important;border:1px solid var(--cs-line);background:var(--cs-surface)}
+dialog.cs-confirm :is(.btn.outline,.cs-btn[data-variant="outline"],.utility-outline):hover{background:var(--cs-surface-hover)}
+dialog.cs-confirm.utility-dialog #utility-title{padding:16px var(--cs-space-modal);border-bottom:1px solid var(--cs-line)}
+dialog.cs-confirm.utility-dialog #utility-message{padding:16px var(--cs-space-modal)}
+dialog.cs-confirm.utility-dialog #utility-list:empty{display:none}
+/* Primary, outline, secondary and ghost variants. Compact and icon-only sizes
+   remain controlled by their original component. */
+.btn.primary:not([data-act="new"]),.cs-btn:not([data-variant]),.cs-btn[data-variant="primary"],.utility-primary{background:var(--cs-action);color:var(--cs-on-action)!important;border-color:transparent;box-shadow:none}
+.btn.primary:not([data-act="new"]):hover,.cs-btn:not([data-variant]):hover,.cs-btn[data-variant="primary"]:hover,.utility-primary:hover{background:var(--cs-action-hover);color:var(--cs-on-action)!important}
+.btn.outline:not(.primary):not(.text),.cs-btn[data-variant="outline"],.utility-outline{background:var(--cs-surface);color:var(--cs-text)!important;border:1px solid var(--cs-line);box-shadow:none}
+.btn.secondary:not(.primary):not(.text),.cs-btn[data-variant="secondary"],.utility-secondary{background:var(--cs-surface-subtle);color:var(--cs-text)!important;border:1px solid var(--cs-line);box-shadow:none}
+.btn.outline:not(.primary):not(.text):hover,.cs-btn[data-variant="outline"]:hover,.utility-outline:hover,.btn.secondary:not(.primary):not(.text):hover,.cs-btn[data-variant="secondary"]:hover,.utility-secondary:hover{background:var(--cs-surface-hover);border-color:var(--cs-line)}
+.btn.ghost:not(.primary):not(.text):not(.danger),.cs-btn[data-variant="ghost"]{background:transparent;color:var(--cs-text)!important;border-color:transparent;box-shadow:none}
+.btn.ghost:not(.primary):not(.text):not(.danger):hover,.cs-btn[data-variant="ghost"]:hover{background:var(--cs-surface-subtle)}
+/* Main modal actions follow one scale; icon controls keep their approved focus. */
+:is(#dialog,#teamParentDialog):not(.more-drawer):not(.integrated-order-sheet):not(.order-sheet):not(.agenda-picker):not(.agenda-window) :is(.dialog-footer,.modal-actions) :is(.btn,.cs-btn),
+.utility-dialog .utility-actions button{min-height:var(--cs-size-action);border-radius:var(--cs-radius-control);font-size:var(--cs-font-action);line-height:var(--cs-line-action);font-weight:var(--cs-weight-action)}
+:is(#dialog,#teamParentDialog):not(.more-drawer):not(.integrated-order-sheet):not(.order-sheet):not(.notice-stepper-dialog):not(.agenda-picker):not(.agenda-window) :is(.dialog-top,.modal-head){padding:16px var(--cs-space-modal);gap:var(--cs-gap-actions);border-bottom:1px solid var(--cs-line)}
+:is(#dialog,#teamParentDialog):not(.more-drawer):not(.integrated-order-sheet):not(.order-sheet) :is(.dialog-top h2,.modal-head h2){font-size:var(--cs-font-modal-title);line-height:var(--cs-line-modal-title);font-weight:var(--cs-weight-action)}
+/* Utility dialogs use the same header and padding, not a separate visual family. */
+.utility-dialog{width:min(460px,calc(100% - 32px));padding:0;border:0;border-radius:var(--cs-radius-modal);box-shadow:var(--cs-shadow-confirm);background:var(--cs-surface);color:var(--cs-text);max-height:calc(100dvh - 32px);overflow:auto}
+.utility-dialog .utility-head{display:flex;justify-content:space-between;align-items:center;padding:16px var(--cs-space-modal);gap:var(--cs-gap-actions);border-bottom:1px solid var(--cs-line)}
+.utility-dialog .utility-head #utility-title{margin:0;padding:0;border:0;font-size:var(--cs-font-modal-title);line-height:var(--cs-line-modal-title);font-weight:var(--cs-weight-action)}
+.utility-dialog .utility-close{display:grid;place-items:center;width:var(--cs-size-action);height:var(--cs-size-action);flex:none;background:transparent;border:0;border-radius:var(--cs-radius-control);color:var(--cs-icon-neutral)}
+.utility-dialog .utility-close:hover{background:var(--cs-surface-subtle)}
+.utility-dialog #utility-message:not([hidden]){margin:0;padding:16px var(--cs-space-modal);font-size:var(--cs-font-action);line-height:var(--cs-line-action);color:var(--cs-secondary)}
+.utility-dialog #utility-list:not(:empty){padding:16px var(--cs-space-modal)}
+.utility-dialog #utility-list:empty{display:none}
+.utility-dialog .utility-actions{margin:0;padding:12px var(--cs-space-modal) 16px;border-top:1px solid var(--cs-line);gap:var(--cs-gap-actions)}
+.utility-dialog .utility-actions button{padding:8px 16px;flex:1 1 0;min-width:0;white-space:normal;text-align:center;cursor:pointer}
