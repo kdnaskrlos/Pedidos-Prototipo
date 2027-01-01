@@ -1,5 +1,5 @@
 # Comic Shop · Pedidos (prototipo)
-Maqueta v2.37, independiente de la app operativa y sin Firebase. Datos de prueba.
+Maqueta v2.37.1, independiente de la app operativa y sin Firebase. Datos de prueba.
 Para GitHub Pages, publicar desde main / (root). No sustituir el repositorio de producción.
 Cada actualización reemplaza index.html y cambia VERSION en sw.js. El navegador obtiene la nueva versión al volver a cargar la aplicación con conexión; no se recarga mientras se edita. Los cambios locales de pedidos de esta maqueta no son datos de producción.
 Para probar localmente: python -m http.server 8000 (desde esta carpeta) y abrir http://localhost:8000.
@@ -49,3 +49,5 @@ Reglas v2.34: Pago aplica 24 px uniformes entre lista, referencias, notas y pago
 - Clientes: WhatsApp verde, identificación accesible por nombre y teléfono; en escritorio la creación contextual es más prominente.
 - Equipo: revisión agrupada reversible durante 5 segundos. Avisos del sistema: posponer recordatorio de respaldo por 7 días, solo en almacenamiento local; no realiza un respaldo ni marca un respaldo real como efectuado.
 - Verificación: python scripts/test-ui.py comprueba los documentos embebidos y casos de lógica de registro/calendario. Los estilos históricos de disposición se conservan para evitar regresiones; la eliminación completa de reglas antiguas requiere una segunda revisión visual.
+
+- v2.37.1: revisión visual posterior a la publicación: fechas de cabecera en español sin capitalización incorrecta, flechas de filtros de 44 × 44 px y foco visible en Nuevo pedido de Clientes.
